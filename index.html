@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>북면 배리어프리 지도</title>
-<meta name="claude:search" content="창원북면고등학교와 감계로 상가 주변 보도를 조사하고 길을 찾는 배리어프리 지도 앱. 구간을 눌러 단차, 폭, 경사, 점자블록을 기록하면 휠체어·시각·청각 유형별로 못 가는 곳과 위험한 곳을 칠하고 우회 경로를 안내한다. 판정 탭에서는 네 명이 거리뷰를 보고 8곳을 따로 판정해 일치율을 비교한다. 문제 지도 탭은 판정에서 나온 문제 위치와 그 때문에 돌아가는 길, 늘어난 거리, 먼저 고칠 곳을 유형별로 보여준다. 도로 지도 위에 색과 무늬로 구분한 보도선이 보인다. 머리띠는 노란 점자블록 무늬다. 접근성 지도, 휠체어 내비게이션, barrier-free map.">
+<meta name="claude:search" content="창원북면고등학교와 감계로 상가 주변 보도를 조사하고 길을 찾는 배리어프리 지도 앱. 구간을 눌러 단차, 폭, 경사, 점자블록을 기록하면 휠체어·시각·청각 유형별로 못 가는 곳과 위험한 곳을 칠하고 우회 경로를 안내한다. 판정 탭에서는 네 명이 화면 속 거리뷰를 보고 8곳을 따로 판정해 일치율을 비교한다. 문제 지도 탭은 판정에서 나온 문제 위치와 그 때문에 돌아가는 길, 늘어난 거리, 먼저 고칠 곳을 유형별로 보여준다. 도로 지도 위에 색과 무늬로 구분한 보도선이 보인다. 머리띠는 노란 점자블록 무늬다. 접근성 지도, 휠체어 내비게이션, barrier-free map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -38,7 +38,11 @@ h1{font:400 28px/1 "Do Hyeon","IBM Plex Sans KR",sans-serif;flex:1 1 auto;positi
 #zoom{position:absolute;right:10px;top:10px;display:grid;background:var(--bg);border-radius:12px;box-shadow:0 1px 5px #0005;overflow:hidden}#zoom button{width:44px;padding:0;font-size:20px;border:0;border-radius:0;background:none}#zoom button+button{border-top:1px solid var(--line)}#zoom button[hidden]{display:none}#zoom button[aria-pressed=true]{background:var(--brand);color:var(--on)}
 #key{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;padding:5px 16px;font-size:13px;border-top:1px solid var(--line)}
 #key span{display:inline-flex;align-items:center;gap:5px}#key svg{width:22px;height:10px}#credit{position:absolute;left:0;bottom:0;pointer-events:none;font-size:13px;line-height:1.5;color:var(--ink);background:color-mix(in srgb,var(--bg) 78%,transparent);padding:0 8px;border-radius:0 8px 0 0}
-#hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--on);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;width:max-content;max-width:calc(100% - 130px);pointer-events:none}
+#sv{position:absolute;inset:0;background:var(--land)}#sv[hidden],#svt[hidden]{display:none}#pano{position:absolute;inset:0}#svm{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:56px 24px 24px;gap:10px;background:var(--land)}#svm:empty{display:none}
+#svi{position:absolute;right:8px;top:10px;max-width:calc(100% - 170px);background:var(--on);color:#fff;border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.4}#svi:empty{display:none}
+#svt{position:absolute;left:10px;top:10px;display:flex;background:var(--bg);border-radius:12px;box-shadow:0 1px 5px #0005;overflow:hidden}#svt button{border:0;border-radius:0;padding:4px 12px}#svt button[aria-pressed=true]{background:var(--brand);color:var(--on)}
+#panel a.bt{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 14px;text-decoration:none}
+#hint{z-index:3;position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--on);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;width:max-content;max-width:calc(100% - 130px);pointer-events:none}
 #hint:empty{display:none}
 #map text{font-family:inherit;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:calc(3.5px*var(--k));stroke-linejoin:round;font-size:calc(13px*var(--k));font-weight:500;text-anchor:middle}
 #map .rd{fill:var(--ink);font-size:calc(12px*var(--k));stroke:var(--asph);stroke-width:calc(2px*var(--k))}#map .p{stroke:var(--park)}#map .y{stroke:var(--yard)}#map .c{stroke:var(--shop);font-weight:700}#map .w{fill:light-dark(#0b5f7d,#9fdcf2);stroke:var(--land)}
@@ -58,7 +62,7 @@ h1{font:400 28px/1 "Do Hyeon","IBM Plex Sans KR",sans-serif;flex:1 1 auto;positi
 <header><h1><span>북면 배리어프리 지도</span></h1><div id="prof" role="group" aria-label="장애 유형">
 <button data-p="wheel"><svg viewBox="0 0 24 24"><circle cx="10" cy="3.6" r="1.6"/><path d="M10 7.5v6h5.5l2.5 5h2M10 10h5"/><path d="M7.6 11.6a5 5 0 1 0 6.6 6"/></svg>휠체어</button><button data-p="blind"><svg viewBox="0 0 24 24"><circle cx="9" cy="3.6" r="1.6"/><path d="M9 7v7l-3 7M9 14l3 7M9 8.5l5 3.5 6 9"/></svg>시각</button><button data-p="deaf"><svg viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 4-4 4.500-4 8a3 3 0 0 1-5.500 1.500M10 9a2 2 0 0 1 4 0c0 1.500-1.500 1.700-1.500 3M3 21 21 3"/></svg>청각</button></div></header>
 <div id="mapbox"><svg id="map" role="img" aria-label="창원북면고와 감계로 상가 주변 보도 지도"></svg>
-<div id="credit">© OpenStreetMap 기여자</div><div id="hint" role="status"></div>
+<div id="sv" hidden><div id="pano"></div><div id="svm"></div><div id="svi" role="status"></div></div><div id="svt" role="group" aria-label="화면 고르기" hidden><button data-sv="1">거리뷰</button><button data-sv="0">지도</button></div><div id="credit">© OpenStreetMap 기여자</div><div id="hint" role="status"></div>
 <div id="zoom"><button id="zi" aria-label="확대">+</button><button id="zo" aria-label="축소">−</button><button id="zf" aria-label="전체 보기" style="font-size:14px">전체</button><button id="gps" hidden style="font-size:13px">내 위치</button></div></div>
 <div id="key"><span><svg><path class="s ok" d="M2 5H22"/></svg>통행 가능</span><span><svg><path class="s risk" d="M0 5H24"/></svg>위험</span><span><svg><path class="s bad" d="M3 5H21"/></svg>못 감</span><span><svg><path class="s unk" d="M2 5H24"/></svg>미확인</span></div>
 
@@ -267,7 +271,7 @@ function draw(){const j=jmap();let s='',x='';for(const e of EDGE){const v=j[e.re
   $('#rt').innerHTML=ui.t==='nav'&&route?.steps.length?(()=>{const q=route.steps,now=q[stepI],da=route.ok?'':`stroke-dasharray="${2*k} ${20*k}"`;let c='';if(route.ok)for(const z of q){const n=Math.floor(plen(z.pts)/(46*k));for(let i=0;i<n;i++){const u=slice(z.pts,(i+.5)/n,1),v=sub(u[1],u[0]);c+=`<g transform="translate(${u[0]}) rotate(${Math.atan2(v[1],v[0])*180/Math.PI}) scale(${k})"><path class="ch" d="M-2-3L1.500 0L-2 3"/></g>`}}
     return(route.ok?`<path class="halo" d="${P(now.pts)}"/>`:'')+q.map(z=>`<path class="cs" ${da} d="${P(z.pts)}"/>`).join('')+(route.ok?q.map(z=>`<path class="in ${z.j.s}" d="${P(z.pts)}"/>`).join(''):'')+c})():'';
   const pin=(a,t)=>{const p=at(a);return p?`<g transform="translate(${p[0]} ${p[1]}) scale(${k})"><path d="M0 0C-4-9-14-14-14-25A14 14 0 0 1 14-25C14-14 4-9 0 0Z" fill="var(--on)" stroke="var(--brand)" stroke-width="2.500"/><text y="-20" style="font-size:14px;stroke:none;fill:#fff;font-weight:700">${t}</text></g>`:''};
-  $('#pn').innerHTML=(ui.t==='jud'?judPins(k):'')+(ui.t==='nav'?pin(anchor(ui.from),'출')+pin(anchor(ui.to),'도'):'')+(adding?.a?pin(adding.a,'1'):'')+(me?`<g transform="translate(${me[0]} ${me[1]}) scale(${k})"><circle r="9" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/></g>`:'');twoDraw()}
+  $('#pn').innerHTML=(ui.t==='jud'?judPins(k):'')+(ui.t==='nav'?pin(anchor(ui.from),'출')+pin(anchor(ui.to),'도'):'')+(adding?.a?pin(adding.a,'1'):'')+(me?`<g transform="translate(${me[0]} ${me[1]}) scale(${k})"><circle r="9" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/></g>`:'');twoDraw();svSync()}
 let hT;function hint(t,ms=3500){$('#hint').textContent=t||'';clearTimeout(hT);if(t&&ms)hT=setTimeout(()=>$('#hint').textContent='',ms)}
 new ResizeObserver(()=>{view();draw()}).observe($('#mapbox'));
 const zoom=(f,c)=>{const q=c||[V.x+V.w/2,V.y+V.h/2],n=Math.max(.12,Math.min(1.6,V.w*f/680))*680/V.w;V={x:q[0]-(q[0]-V.x)*n,y:q[1]-(q[1]-V.y)*n,w:V.w*n,h:V.h*n};view();draw()};
@@ -355,11 +359,33 @@ const judOpen=()=>jv.peek||[1,2,3,4].every(k=>cnt(k)===QS.length);
 const judPins=k=>{const C=jv.v==='res'&&judOpen()?QS.map(cell):null;return SP.map((q,i)=>{let f='var(--on)',c='#fff',st='#fff';if(C){const g=C.filter(x=>x.q.i===i);f=`var(--${g.some(sus)?'bad':g.some(x=>x.rate!=null&&x.rate<1)?'risk':g.some(x=>x.n>1)?'ok':'unk'})`;c='var(--bg)';st='var(--bg)'}else if(jv.v==='do'&&i===jv.s){f='var(--brand)';c='var(--on)';st='var(--on)'}else if(jv.v==='do'&&spDone(jv.k,i)){f='var(--ok)';c='var(--bg)';st='var(--bg)'}return`<g transform="translate(${q.p[0]} ${q.p[1]}) scale(${k})"><circle r="${!C&&jv.v==='do'&&i===jv.s?15:12}" fill="${f}" stroke="${st}" stroke-width="2"/><text y="5" style="font-size:14px;stroke:none;fill:${c};font-weight:700">${i+1}</text></g>`}).join('')};
 const jCode=k=>`북면판정:${k}:${QS.map(q=>ansOf(k,q.k)||'-').join('')}:${SP.map((_,i)=>String(jOf(k).d?.[i]||'').replace(/\D/g,'')).join(',')}`;
 const crO={all:true};$('#panel').addEventListener('toggle',e=>{const c=e.target.dataset?.c;if(c)crO[c]=e.target.open},true);
+/* ── 네이버 거리뷰: config.js의 NAVER_KEY가 있을 때 지도 자리에 띄운다 ── */
+const SV={key:String(window.NAVER_KEY||'').trim(),on:ls.get('bfmap.sv',true),st:'',p:null,i:-1,loc:null};
+const LOOK={2:[749,525],5:[723,133],6:[660,152]};/* 카메라가 바라볼 곳 */
+const nLink=i=>{const[x,y]=toLL(SP[i].p);return`https://map.naver.com/?lng=${x.toFixed(6)}&lat=${y.toFixed(6)}&title=${encodeURIComponent(SP[i].name)}`};
+const svMsg=(h='')=>{$('#svm').innerHTML=h};
+const svDate=d=>{const m=/(20\d\d)\D?(0[1-9]|1[0-2])/.exec(String(d||''));return m?m[1]+'-'+m[2]:''};
+function svLoad(){if(SV.st)return;SV.st='load';svMsg('<p>거리뷰를 불러오는 중이에요.</p>');const fail=t=>{SV.st='err';svMsg(`<p><b>거리뷰를 열지 못했어요.</b><br>${t}</p>`)};
+  window.navermap_authFailure=()=>fail('네이버 키나 등록한 사이트 주소를 확인해 주세요. 지금은 아래 네이버지도 버튼을 쓰세요.');
+  const c=document.createElement('script');c.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+encodeURIComponent(SV.key)+'&submodules=panorama';c.onerror=()=>fail('인터넷 연결을 확인해 주세요.');
+  c.onload=()=>{let n=0;const t=setInterval(()=>{if(SV.st!=='load')clearInterval(t);else if(window.naver?.maps?.Panorama){clearInterval(t);SV.st='ok';svSync()}else if(++n>75){clearInterval(t);fail('잠시 뒤에 새로고침해 주세요.')}},200)};document.head.append(c)}
+const svLL=i=>{const[x,y]=toLL(SP[i].p);return new naver.maps.LatLng(y,x)};
+function svAim(){const l=SV.p?.getLocation?.();if(!l)return;const c=l.coord,q=fromLL(c.lng(),c.lat()),t=LOOK[SV.i]||SP[SV.i].p,v=sub(t,q),d=len(sub(SP[SV.i].p,q))*M;SV.loc={i:SV.i,d,date:svDate(l.photodate)};if(len(v)*M>1)SV.p.setPov({pan:Math.atan2(v[0],-v[1])*180/Math.PI,tilt:-8,fov:90});svInfo(l)}
+function svInfo(l){const c=l.coord,q=fromLL(c.lng(),c.lat()),d=Math.round(len(sub(SP[SV.i].p,q))*M),dt=svDate(l.photodate);$('#svi').textContent=[dt?dt.replace('-','년 ').replace(/ 0?(\d+)$/,' $1월')+' 촬영':'촬영 시기 모름',`지점에서 ${d}m`+(d>40?' (멀어요. 화살표로 다가가세요)':'')].join(', ');
+  if(dt&&!jDemo&&d<=40&&!jOf(jv.k).d?.[SV.i]){const o=jOf(jv.k);jPut('j'+jv.k,{a:o.a||{},d:{...(o.d||{}),[SV.i]:dt}});const f=$('#date');if(f&&jv.s===SV.i&&document.activeElement!==f)f.value=dt}}
+function svSync(){const can=!!SV.key&&ui.t==='jud'&&jv.v==='do',show=can&&SV.on;$('#svt').hidden=!can;$('#sv').hidden=!show;$('#zoom').style.display=$('#credit').style.display=show?'none':'';
+  if(can)document.querySelectorAll('#svt button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.sv==='1')===!!SV.on));if(!show)return;if(!SV.st){svLoad();return}if(SV.st!=='ok')return;
+  if(!SV.p){SV.i=jv.s;svMsg();SV.aim=true;SV.p=new naver.maps.Panorama('pano',{position:svLL(SV.i),pov:{pan:0,tilt:-8,fov:90},flightSpot:false,zoomControl:true});
+    naver.maps.Event.addListener(SV.p,'pano_changed',()=>{const l=SV.p.getLocation();if(!l)return;svMsg();if(SV.aim){SV.aim=false;svAim()}else svInfo(l)});
+    naver.maps.Event.addListener(SV.p,'pano_status',v=>{if(v==='ERROR'){$('#svi').textContent='';svMsg('<p><b>이 지점에는 거리뷰가 없어요.</b><br>지도로 돌아가거나 네이버지도에서 찾아보세요.</p>')}});
+    new ResizeObserver(()=>{const b=$('#sv').getBoundingClientRect();if(b.width)SV.p.setSize(new naver.maps.Size(Math.round(b.width),Math.round(b.height)))}).observe($('#sv'))}
+  else if(SV.i!==jv.s){SV.i=jv.s;SV.aim=true;svMsg();$('#svi').textContent='';SV.p.setPosition(svLL(SV.i))}}
+$('#svt').onclick=e=>{const v=e.target.dataset.sv;if(v){SV.on=v==='1';ls.set('bfmap.sv',SV.on);svSync()}};
 function judPanel(){const top=`<div class="chips"><button data-jv="do" aria-pressed="${jv.v==='do'}">판정하기</button><button data-jv="res" aria-pressed="${jv.v==='res'}">결과 비교</button></div>`;
   if(jv.v==='do'){const q=SP[jv.s],a=jOf(jv.k);return top+`<div class="pg"><b>누가 판정하나요?</b><div class="seg">${[1,2,3,4].map(k=>`<button data-jk="${k}" aria-pressed="${jv.k===k}">${k}번<small>${cnt(k)}/${QS.length}</small></button>`).join('')}</div></div>
     <details class="cr" data-c="all" ${crO.all?'open':''}><summary>판정 전에 읽기: 공통 규칙과 30cm 자</summary><div style="padding:0 12px 12px;display:grid;gap:12px">${common()}${ruler()}</div></details>
     <div class="nums">${SP.map((_,i)=>`<button data-js="${i}" class="${spDone(jv.k,i)?'dn':''}" aria-pressed="${jv.s===i}" aria-label="${i+1}번 지점${spDone(jv.k,i)?', 완료':''}">${i+1}</button>`).join('')}</div>
-    <div class="pg"><h2>${jv.s+1}. ${q.name}</h2><p>${q.at}</p><p class="sub"><a href="https://map.naver.com/">네이버지도</a>에서 거리뷰를 켜고 이 지점으로 가세요. 다른 사람과 답을 상의하지 마세요.</p></div>
+    <div class="pg"><h2>${jv.s+1}. ${q.name}</h2><p>${q.at}</p><p class="sub">${SV.key?'위쪽 거리뷰를 손가락으로 돌리고, 바닥의 화살표를 눌러 움직이며 보세요.':'아래 버튼으로 지도를 열고 거리뷰를 켜서 보세요.'} 다른 사람과 답을 상의하지 마세요.</p><div class="chips"><a class="bt" href="${nLink(jv.s)}" target="_blank" rel="noopener">네이버지도에서 이 지점 열기</a>${SV.key?'<button id="sva">지점 쪽으로 돌리기</button>':''}</div></div>
     <div><label class="lb" for="date">거리뷰 촬영 연월</label><input id="date" inputmode="numeric" autocomplete="off" placeholder="예: 2025-04" value="${esc(a.d?.[jv.s]||'')}"></div>
     ${QS.filter(x=>x.i===jv.s).map(x=>`<div class="q"><p id="q-${x.k}">${x.t[1]}</p><span class="sub">${CRI[x.t[0]][0]}</span><div class="tri" role="group" aria-labelledby="q-${x.k}">${['y','n','u'].map(v=>`<button data-ja="${x.k}" data-v="${v}" aria-pressed="${ansOf(jv.k,x.k)===v}">${{y:'예',n:'아니요',u:'확인 불가'}[v]}</button>`).join('')}</div><details class="cr" data-c="${x.t[0]}" ${crO[x.t[0]]?'open':''}><summary>자세한 기준</summary>${crBox(x.t[0])}</details></div>`).join('')}
     <div class="row"><button id="jp" ${jv.s?'':'disabled'}>이전 지점</button><button id="jn" class="go" style="flex:1">${jv.s<7?'다음 지점':'결과 비교로'}</button></div>
@@ -383,6 +409,7 @@ const clip=async(t,ok)=>{try{await navigator.clipboard.writeText(t);hint(ok)}cat
 async function judClick(b,d){const y=$('#panel').scrollTop;
   if(d.jv){jv.v=d.jv;judAll(0)}else if(d.jk){jv.k=+d.jk;jv.s=Math.max(0,SP.findIndex((_,i)=>!spDone(jv.k,i)));judAll(0)}else if(d.js){jv.s=+d.js;judAll(0)}
   else if(d.ja){const o=jOf(jv.k),a={...(o.a||{})};if(a[d.ja]===d.v)delete a[d.ja];else a[d.ja]=d.v;jPut('j'+jv.k,{a,d:o.d||{}});judAll(y);$(`[data-ja="${d.ja}"][data-v="${d.v}"]`)?.focus({preventScroll:true})}
+  else if(b.id==='sva'){SV.on=true;svSync();if(SV.p){SV.aim=true;SV.p.setPosition(svLL(SV.i));svAim()}}
   else if(b.id==='jp'){jv.s--;judAll(0)}else if(b.id==='jn'){if(jv.s<7)jv.s++;else jv.v='res';judAll(0)}else if(b.id==='jk'){jv.peek=true;judAll(0)}
   else if(b.id==='jc')clip(jCode(jv.k),`${jv.k}번 답을 복사했어요.`)
   else if(b.id==='ji'){const re=new RegExp(`북면판정:([1-4]):([ynu-]{${QS.length}}):([\\d,]*)`,'g'),f=[...$('#code').value.matchAll(re)];if(!f.length){hint('코드를 찾지 못했어요. 복사한 글자를 모두 붙여 넣어 주세요.');return}
@@ -449,7 +476,7 @@ function twoPanel(){const h=`<div class="tw3" role="group" aria-label="지도 �
   <div class="chips">${man().length?'<button id="tcl">모두 열기</button>':''}</div></div>`;
   if(tw.m==='real'){const q=TP.find(x=>x.id===tw.to),A=twPath([],tw.to),cl=twCl(),B=twPath(cl,tw.to),jg=judged(),PB=probs(),df=A&&B?Math.round(B.L)-Math.round(A.L):0,FX=fixes(),rk=PB.filter(x=>!x.block&&along(B,SPR[x.i])!=null).length,
     rowsW=['wheel','blind','deaf'].map(p=>{const b=twPath(twCl(p),tw.to),ps=probs(p);return{p,L:b?.L??null,risk:ps.filter(x=>!x.block&&along(b,SPR[x.i])!=null).length}}),mW=Math.max(A?.L||1,...rowsW.map(x=>x.L||0)),on=PB.map(x=>({...x,d:along(A,SPR[x.i])})).sort((x,y)=>(x.d??1e9)-(y.d??1e9));
-    const li=x=>`<div class="pb"><span class="no ${x.block?'bad':''}">${x.i+1}</span><div><b>${SP[x.i].name}</b> <span class="tag ${x.block?'bad':'risk'}">${x.block?'못 지나감':'위험'}</span><br>${x.it.map(t=>t[2]).join(', ')} 문제${x.d!=null?`<br><span class="sub">평소 길로 정문에서 ${Math.round(x.d)}m 지점</span>`:'<br><span class="sub">이 도착지로 가는 평소 길에는 없어요</span>'}</div></div>`;
+    const li=x=>`<div class="pb"><span class="no ${x.block?'bad':''}">${x.i+1}</span><div><b>${SP[x.i].name}</b> <span class="tag ${x.block?'bad':'risk'}">${x.block?'못 지나감':'위험'}</span><br>${x.it.map(t=>t[2]).join(', ')} 문제${x.d!=null?`<br><span class="sub">평소 길로 정문에서 ${Math.round(x.d)}m 지점</span>`:'<br><span class="sub">이 도착지로 가는 평소 길에는 없어요</span>'}<br><a href="${nLink(x.i)}" target="_blank" rel="noopener">네이버지도에서 보기</a></div></div>`;
     return h+`<div class="od" style="grid-template-columns:minmax(0,1fr)"><div class="pt"><label for="tto" aria-label="도착지">도</label><select id="tto">${TP.map(x=>`<option value="${x.id}" ${x.id===tw.to?'selected':''}>${x.n}</option>`).join('')}</select><span class="sub">정문에서 출발</span></div></div>
     <div class="pg"><h2>${!A?`${q.n}까지 이어진 길이 없어요`:!B?`${PN[ui.p]} 기준으로 ${q.n}에 갈 수 없어요`:df>=1?`${q.n}까지 ${df}m 더 걸어요`:rk?`돌아가지는 않지만 위험한 곳이 ${rk}곳 있어요`:`${q.n}까지 돌아가지 않아도 돼요`}</h2>
     ${A&&B?`<div class="stk"><span class="a" style="flex:${Math.round(A.L)}">평소 ${Math.round(A.L)}m</span>${df>=1?`<span class="e" style="flex:${df}">+${df}m</span>`:''}</div><p>${df>=1?`평소의 <b>${(B.L/A.L).toFixed(1)}배</b>, 왕복이면 <b>${df*2}m</b>를 더 걸어요. 1초에 1m를 간다면 한 번에 약 ${Math.max(1,Math.round(df/60))}분이 더 걸려요. ${B.via.length?B.via.map(id=>REC[id].name).join(', ')+'로 돌아서 건너요.':''}`:'막힌 곳이 이 길에 없거나, 같은 거리의 다른 길이 있어요.'}</p>`:''}</div>
